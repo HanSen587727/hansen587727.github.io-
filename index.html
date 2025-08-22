@@ -1,0 +1,232 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Portfolio website — About me, work, and socials." />
+  <meta property="og:title" content="Your Name — Portfolio" />
+  <meta property="og:description" content="Portfolio website — About me, work, and socials." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="preview.jpg" />
+  <meta name="theme-color" content="#0f172a" />  <style>
+    /* ====== Design Tokens ====== */
+    :root{
+      --bg:#0b1020;            /* page background */
+      --panel:#0e1630;         /* card/bg panel */
+      --muted:#9aa4c7;         /* secondary text */
+      --text:#e6ecff;          /* primary text */
+      --brand:#6ea8ff;         /* accent color */
+      --brand-2:#7bf1d7;       /* accent gradient end */
+      --ring:rgba(110,168,255,.6);
+      --radius:18px;
+      --maxw:1100px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;background:radial-gradient(1200px 600px at 10% -10%, #18224a 0%, transparent 60%), radial-gradient(1400px 800px at 110% 10%, #132044 0%, transparent 60%), var(--bg);color:var(--text)}
+
+    /* ====== Layout ====== */
+    .container{max-width:var(--maxw);margin-inline:auto;padding:24px}
+
+    /* ====== Header / Nav ====== */
+    header{position:sticky;top:0;backdrop-filter:saturate(140%) blur(8px);background:rgba(11,16,32,.55);border-bottom:1px solid rgba(255,255,255,.06);z-index:40}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+    .brand-logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:var(--shadow)}
+    .brand-name{font-weight:700;letter-spacing:.2px}
+    nav a{color:var(--text);text-decoration:none;opacity:.9;padding:10px 12px;border-radius:12px}
+    nav a:hover{background:rgba(255,255,255,.06)}
+
+    .menu{display:flex;gap:4px;align-items:center}
+    .burger{display:none;background:transparent;border:0;color:var(--text);padding:10px;border-radius:12px}
+    .burger:focus{outline:3px solid var(--ring);outline-offset:3px}
+
+    /* Mobile menu */
+    @media (max-width: 860px){
+      nav{display:none;position:absolute;left:0;right:0;top:64px;background:rgba(11,16,32,.95);border-bottom:1px solid rgba(255,255,255,.06)}
+      nav.open{display:block}
+      nav .container{display:grid;gap:8px}
+      .burger{display:inline-flex}
+    }
+
+    /* ====== Hero ====== */
+    .hero{padding:64px 0}
+    .heroCard{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .hero-text{padding:28px}
+    .eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;letter-spacing:.3px;background:rgba(123,241,215,.15);border:1px solid rgba(123,241,215,.35);color:#bdf8ea;margin-bottom:10px}
+    h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:10px 0 14px}
+    p.lead{color:var(--muted);font-size:clamp(15px,2.2vw,18px)}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));padding:12px 16px;border-radius:14px;color:var(--text);text-decoration:none;font-weight:600}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0a0f1f}
+
+    .hero-media{min-height:280px;background:radial-gradient(700px 300px at -10% 10%, rgba(110,168,255,.18), transparent 60%), radial-gradient(700px 300px at 120% 40%, rgba(123,241,215,.18), transparent 60%), var(--panel);display:grid;place-items:center}
+    .hero-img{width:100%;height:100%;object-fit:cover}
+
+    @media (max-width: 980px){
+      .heroCard{grid-template-columns:1fr}
+      .hero-media{order:-1}
+    }
+
+    /* ====== Sections ====== */
+    section{padding:60px 0}
+    .section-title{font-size:28px;margin:0 0 16px}
+    .muted{color:var(--muted)}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:20px}
+
+    /* Grid */
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:960px){
+      .grid.cols-3,.grid.cols-2{grid-template-columns:1fr}
+    }
+
+    /* Gallery */
+    .tile{position:relative;overflow:hidden;border-radius:16px}
+    .tile img{width:100%;height:240px;object-fit:cover;display:block;transition:transform .5s ease}
+    .tile:hover img{transform:scale(1.04)}
+
+    /* Footer */
+    footer{padding:36px 0;border-top:1px solid rgba(255,255,255,.08);color:var(--muted)}
+
+    /* Utility */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style></head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-logo" aria-hidden="true"></span>
+        <span class="brand-name">Your Name</span>
+      </a>
+      <div class="menu">
+        <button class="burger" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle menu">☰</button>
+        <nav id="site-nav" aria-label="Primary">
+          <div class="container">
+            <a href="#about">About</a>
+            <a href="#work">Work</a>
+            <a href="#links">Links</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>  <!-- ====== Hero ====== -->  <main id="top" class="container">
+    <section class="hero">
+      <div class="heroCard">
+        <div class="hero-text">
+          <span class="eyebrow">Welcome</span>
+          <h1>Hi, I'm <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">Your Name</span>.</h1>
+          <p class="lead">Short tagline about who you are and what you do. Keep this 1–2 lines. You can copy this from your Canva design.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="#work">See My Work</a>
+            <a class="btn" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <!-- Replace src with your hero image path (drag file into repo and reference it) -->
+          <img class="hero-img" src="hero.jpg" alt="Preview of your work or portrait" />
+        </div>
+      </div>
+    </section><!-- ====== About ====== -->
+<section id="about">
+  <h2 class="section-title">About Me</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <p>Write your bio here. Tip: break into 2–3 small paragraphs so it’s easy to read. Mention your skills, tools, and what types of projects you love.</p>
+      <ul>
+        <li>💡 Skills: UI/UX, Graphic Design, Editing, Illustration</li>
+        <li>🛠 Tools: Canva, Figma, Photoshop, Premiere Pro</li>
+        <li>📍 Based in: Your City, Country</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p class="muted">Drop another image or stat block here. You can also paste a quote/testimonial.</p>
+      <div class="tile"><img src="about.jpg" alt="About image"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Work / Gallery ====== -->
+<section id="work">
+  <h2 class="section-title">Selected Work</h2>
+  <p class="muted">Replace the images below with your own thumbnails. Each can link to a full project or external URL.</p>
+  <div class="grid cols-3">
+    <a class="tile" href="#" target="_blank" rel="noopener">
+      <img src="work-1.jpg" alt="Project 1 thumbnail" />
+    </a>
+    <a class="tile" href="#" target="_blank" rel="noopener">
+      <img src="work-2.jpg" alt="Project 2 thumbnail" />
+    </a>
+    <a class="tile" href="#" target="_blank" rel="noopener">
+      <img src="work-3.jpg" alt="Project 3 thumbnail" />
+    </a>
+  </div>
+</section>
+
+<!-- ====== Social Links ====== -->
+<section id="links">
+  <h2 class="section-title">Links</h2>
+  <div class="grid cols-3">
+    <a class="btn" href="https://instagram.com/yourusername" target="_blank" rel="noopener" aria-label="Instagram">
+      <!-- Instagram icon (inline SVG) -->
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm-5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2A2.8 2.8 0 1 0 12 17.8 2.8 2.8 0 0 0 12 9.2zm5-2.4a1 1 0 1 1 0 2.001 1 1 0 0 1 0-2.001z"/></svg>
+      Instagram
+    </a>
+    <a class="btn" href="https://pinterest.com/yourusername" target="_blank" rel="noopener" aria-label="Pinterest">
+      <!-- Pinterest icon -->
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.49 2 2 6.33 2 11.7c0 3.93 2.36 6.17 4.85 6.17 1.13 0 2.18-.6 2.54-1.31l.73-2.87c.35.67 1.38 1.23 2.48 1.23 3.26 0 5.61-2.94 5.61-6.58C18.21 4.99 15.56 2 12 2zm.25 4.18c2.24 0 3.78 1.62 3.78 4.02 0 2.75-1.4 4.79-3.22 4.79-.96 0-1.69-.79-1.45-1.75l.63-2.52c.22-.86 0-1.8-.54-2.42-.59-.67-1.72-.54-2.21.25-.3.48-.39 1.1-.28 1.69.09.49.33 1.03.21 1.54-.23.93-.6 2.45-.76 3.12-.09.37-.35.82-.62 1.15-.08.09-.17.1-.21.02-.31-.64-.55-1.82-.55-2.77 0-3.9 2.76-6.1 5.22-6.1z"/></svg>
+      Pinterest
+    </a>
+    <a class="btn" href="https://linktr.ee/yourusername" target="_blank" rel="noopener">More Links</a>
+  </div>
+</section>
+
+<!-- ====== Contact ====== -->
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+  <div class="grid cols-2">
+    <form class="card" action="mailto:youremail@example.com" method="post" enctype="text/plain">
+      <label class="sr-only" for="name">Name</label>
+      <input id="name" name="name" placeholder="Your name" style="width:100%;padding:12px 14px;margin-bottom:10px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:var(--text)" />
+      <label class="sr-only" for="email">Email</label>
+      <input id="email" name="email" placeholder="Your email" type="email" style="width:100%;padding:12px 14px;margin-bottom:10px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:var(--text)" />
+      <label class="sr-only" for="msg">Message</label>
+      <textarea id="msg" name="message" placeholder="Tell me about your project" rows="5" style="width:100%;padding:12px 14px;margin-bottom:10px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:var(--text)"></textarea>
+      <button class="btn primary" type="submit">Send</button>
+      <p class="muted" style="margin-top:10px">Tip: replace <code>youremail@example.com</code> with your real email, or swap this form for a Google Form link.</p>
+    </form>
+    <div class="card">
+      <p>Prefer DMs? Reach me on:</p>
+      <p><strong>Instagram:</strong> <a href="https://instagram.com/yourusername" target="_blank" rel="noopener">@yourusername</a><br>
+         <strong>Pinterest:</strong> <a href="https://pinterest.com/yourusername" target="_blank" rel="noopener">@yourusername</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+  </main>  <footer>
+    <div class="container">© <span id="year"></span> Your Name · All rights reserved.</div>
+  </footer>  <script>
+    // Mobile menu toggle
+    const burger = document.querySelector('.burger');
+    const nav = document.getElementById('site-nav');
+    burger?.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+
+    // Close mobile nav on link click
+    nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+    // Current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script></body>
+</html>
